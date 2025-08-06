@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halaman Awal</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+
+  <!-- QR Code Library -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background: #2563eb;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    #qrcode {
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Selamat Datang di Web Gedung 3D</h1>
+  <button onclick="showQRCode()">Mulai</button>
+
+  <div id="qrcode"></div>
+
+  <script>
+    function showQRCode() {
+      const container = document.getElementById("qrcode");
+      container.innerHTML = ""; // hapus QR sebelumnya jika ada
+
+      const link = window.location.origin + "/gedung.html"; // link absolut ke gedung.html
+
+      QRCode.toCanvas(link, { width: 256 }, function (error, canvas) {
+        if (error) {
+          console.error(error);
+          container.innerHTML = "<p>Gagal membuat QR Code.</p>";
+        } else {
+          container.appendChild(canvas);
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
